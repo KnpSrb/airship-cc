@@ -9,8 +9,8 @@ local CONFIG = {
     -- How strongly AUTO ALT reacts to height error (1..4 recommended)
     autoGain = 2,
     -- In Create, a Clutch TRANSMITS power when redstone is OFF (false),
-    -- and STOPS when redstone is ON (true). Set false if using an Engine switch.
-    invertEngineClutch = true,
+    -- and STOPS when redstone is ON (true). Set true if wiring directly to a Create Clutch.
+    invertEngineClutch = false,
     -- Auto-beep interval (seconds) while alarm_in is active
     alarmBeepInterval = 1.0,
 
