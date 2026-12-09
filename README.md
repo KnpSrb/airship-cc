@@ -1,6 +1,6 @@
 # Airship OS — CC: Tweaked + Create: Aeronautics (NeoForge 1.21.1)
 
-Бортовая панель управления дирижаблем на чистом **CC: Tweaked** без сторонних аддонов (через цифровой и аналоговый редстоун `0..15`).
+Бортовая панель управления дирижаблем на чистом **CC: Tweaked** (только `Advanced Computer` + `Advanced Monitor` сверху).
 
 ## Установка в компьютер в игре
 
@@ -10,12 +10,10 @@ wget https://raw.githubusercontent.com/KnpSrb/airship-cc/main/startup.lua startu
 reboot
 ```
 
-## Подключение (под кабину со скриншота: Монитор сверху, Speaker справа, Redstone Relay слева)
+## Подключение (стоя лицом к экрану компьютера)
 
-* **На компьютере:**
-  * `back` (сзади) → Тяга `0..15` (`Analog Clutch` / `Analog Transmission` / `Portable Engine`)
-  * `bottom` (снизу) → Датчик высоты `0..15` (`Altitude Sensor`)
-* **На `Redstone Relay` (слева от компьютера):**
-  * `top` (сверху) → Горелка `0..15` (`Hot Air Burner`)
-  * `bottom` (снизу) → Двигатель ON/OFF (`Clutch`)
-  * `back` / `left` / `right` / `front` → Реверс, рули, тревога (опционально)
+* **Сверху (`top`)** — Монитор 2×2
+* **Справа от тебя (`left` компьютера)** — `Redstone Link` → на **Горелку** (`Hot Air Burner`)
+* **Слева от тебя (`right` компьютера)** — `Redstone Link` → на **Сцепление винтов** (`Clutch`)
+* **Сзади компьютера (`back`)** — `Redstone Link` → на **Тягу** (`Analog Clutch` / `Portable Engine`, если есть)
+* **Снизу под компьютером (`bottom`)** — **`Датчик высоты`** (`Altitude Sensor`, если нужна авто-высота)
