@@ -21,19 +21,19 @@ local CONFIG = {
     -- side = "top" | "bottom" | "left" | "right" | "front" | "back"
     -- Set entry to nil if unused.
     io = {
-        -- Primary channels (work on bare computer if monitor is on "top" or cable)
-        throttle    = { dev = "computer", side = "back"   }, -- Analog 0..15 (Analog Clutch/Engine)
-        burner      = { dev = "computer", side = "left"   }, -- Analog 0..15 (Hot Air Burner)
-        engine      = { dev = "computer", side = "right"  }, -- Digital ON/OFF (Clutch / Engine)
-        alt_sensor  = { dev = "computer", side = "bottom" }, -- Analog IN 0..15 (Altitude Sensor)
+        -- Mapped directly to the cockpit layout (no conflicts with Speaker or Relay)
+        throttle    = { dev = "computer", side = "back"   }, -- Analog 0..15 (behind computer)
+        alt_sensor  = { dev = "computer", side = "bottom" }, -- Analog IN 0..15 (under computer)
+        burner      = { dev = "relay",    side = "top"    }, -- Analog 0..15 (on top of Redstone Relay)
+        engine      = { dev = "relay",    side = "bottom" }, -- Digital ON/OFF (under Redstone Relay)
 
-        -- Extra channels (auto-use a Redstone Relay if attached; ignored safely if absent)
-        reverse     = { dev = "relay", side = "back"   }, -- Digital ON/OFF (Gearshift)
-        steer_left  = { dev = "relay", side = "left"   }, -- Digital ON/OFF (Port thruster/rudder)
-        steer_right = { dev = "relay", side = "right"  }, -- Digital ON/OFF (Starboard thruster/rudder)
-        gear        = { dev = "relay", side = "top"    }, -- Digital ON/OFF (Landing gear / ramp)
-        lights      = { dev = "relay", side = "bottom" }, -- Digital ON/OFF (Lights / beacon)
-        alarm_in    = { dev = "relay", side = "front"  }, -- Digital/Analog IN (Optical/Stress sensor)
+        -- Optional extra channels (back/sides of Redstone Relay; safe if unused)
+        reverse     = { dev = "relay",    side = "back"   }, -- Digital ON/OFF (Gearshift)
+        steer_left  = { dev = "relay",    side = "left"   }, -- Digital ON/OFF (Port thruster/rudder)
+        steer_right = { dev = "relay",    side = "right"  }, -- Digital ON/OFF (Starboard thruster/rudder)
+        gear        = nil,
+        lights      = nil,
+        alarm_in    = { dev = "relay",    side = "front"  }, -- Digital/Analog IN (Optical/Stress sensor)
     }
 }
 
