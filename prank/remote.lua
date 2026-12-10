@@ -25,9 +25,9 @@ local SOUNDS = {
 
 -- Manual-only Custom Loud Air-Raid Siren (never triggered by Auto mode)
 local ALARM = {
-    name = "SIREN ALARM!",
+    name = "AIR-RAID!",
     custom = "siren",
-    cycles = 4, -- ~5 seconds of loud siren
+    cycles = 2, -- 2 x 6s = 12 seconds of slow loud air-raid siren
 }
 
 local isColor = term.isColor()
@@ -85,7 +85,7 @@ local function draw()
 
     term.setCursorPos(1, 11)
     setColors(colors.black, colors.orange)
-    term.write("[F] ALARM (manual) ")
+    term.write("[F] AIR-RAID (man.)")
 
     term.setCursorPos(1, 12)
     if autoMode then
