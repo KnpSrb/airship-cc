@@ -11,7 +11,10 @@ rednet.open(peripheral.getName(modem))
 local SOUNDS = {
     { key = "1", name = "Creeper",  sound = "entity.creeper.primed" },
     { key = "2", name = "Enderman", sound = "entity.enderman.scream" },
-    { key = "3", name = "TNT Boom", sound = "entity.generic.explode" },
+    { key = "3", name = "HE Shell", seq = {
+        { sound = "createbigcannons:shell_flying",    vol = 2.0, pitch = 1.0, delay = 1.2 },
+        { sound = "createbigcannons:shell_explosion", vol = 2.5, pitch = 1.0, delay = 0 },
+    } },
     { key = "4", name = "Warden",   sound = "entity.warden.roar" },
     { key = "5", name = "Chest",    sound = "block.chest.open" },
     { key = "6", name = "Break",    sound = "entity.item.break" },
@@ -38,7 +41,11 @@ local function setColors(fg, bg)
 end
 
 local function sendSound(item)
-    rednet.broadcast({ sound = item.sound, vol = 1.8, pitch = 1.0 }, PROTOCOL)
+    if item.seq then
+        rednet.broadcast({ seq = item.seq }, PROTOCOL)
+    else
+        rednet.broadcast({ sound = item.sound, vol = 1.8, pitch = 1.0 }, PROTOCOL)
+    end
     statusMsg = "Sent: " .. item.name
 end
 
