@@ -23,6 +23,21 @@ local SOUNDS = {
     { key = "9", name = "Goat",     sound = "entity.goat.screaming.ambient" },
 }
 
+-- Manual-only Alarm Siren (never triggered by Auto mode)
+local ALARM = {
+    name = "ALARM!",
+    seq = {
+        { sound = "block.note_block.bit", vol = 3.0, pitch = 1.8, delay = 0.3 },
+        { sound = "block.note_block.bit", vol = 3.0, pitch = 1.0, delay = 0.3 },
+        { sound = "block.note_block.bit", vol = 3.0, pitch = 1.8, delay = 0.3 },
+        { sound = "block.note_block.bit", vol = 3.0, pitch = 1.0, delay = 0.3 },
+        { sound = "block.note_block.bit", vol = 3.0, pitch = 1.8, delay = 0.3 },
+        { sound = "block.note_block.bit", vol = 3.0, pitch = 1.0, delay = 0.3 },
+        { sound = "block.note_block.bit", vol = 3.0, pitch = 1.8, delay = 0.3 },
+        { sound = "block.note_block.bit", vol = 3.0, pitch = 1.0, delay = 0 },
+    }
+}
+
 local isColor = term.isColor()
 local autoMode = false
 local autoCountdown = 0
@@ -34,7 +49,7 @@ local function setColors(fg, bg)
         term.setTextColor(fg)
         term.setBackgroundColor(bg)
     else
-        local useWhiteBg = (bg == colors.white or bg == colors.lime)
+        local useWhiteBg = (bg == colors.white or bg == colors.lime or bg == colors.orange)
         term.setTextColor(useWhiteBg and colors.black or colors.white)
         term.setBackgroundColor(useWhiteBg and colors.white or colors.black)
     end
@@ -73,6 +88,10 @@ local function draw()
         setColors(colors.white, colors.black)
         term.write(item.name)
     end
+
+    term.setCursorPos(1, 11)
+    setColors(colors.black, colors.orange)
+    term.write("[F] ALARM (manual) ")
 
     term.setCursorPos(1, 12)
     if autoMode then
@@ -116,7 +135,10 @@ while true do
         end
 
     elseif ev == "key" then
-        if p1 == keys.a then
+        if p1 == keys.f then
+            sendSound(ALARM)
+            draw()
+        elseif p1 == keys.a then
             autoMode = not autoMode
             if autoMode then
                 scheduleAuto()
@@ -136,6 +158,9 @@ while true do
         local y = p3
         if y >= 2 and y <= 10 then
             sendSound(SOUNDS[y - 1])
+            draw()
+        elseif y == 11 then
+            sendSound(ALARM)
             draw()
         elseif y == 12 then
             autoMode = not autoMode
