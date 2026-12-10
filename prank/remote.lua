@@ -23,19 +23,11 @@ local SOUNDS = {
     { key = "9", name = "Goat",     sound = "entity.goat.screaming.ambient" },
 }
 
--- Manual-only Alarm Siren (never triggered by Auto mode)
+-- Manual-only Custom Loud Air-Raid Siren (never triggered by Auto mode)
 local ALARM = {
-    name = "ALARM!",
-    seq = {
-        { sound = "block.note_block.bit", vol = 3.0, pitch = 1.8, delay = 0.3 },
-        { sound = "block.note_block.bit", vol = 3.0, pitch = 1.0, delay = 0.3 },
-        { sound = "block.note_block.bit", vol = 3.0, pitch = 1.8, delay = 0.3 },
-        { sound = "block.note_block.bit", vol = 3.0, pitch = 1.0, delay = 0.3 },
-        { sound = "block.note_block.bit", vol = 3.0, pitch = 1.8, delay = 0.3 },
-        { sound = "block.note_block.bit", vol = 3.0, pitch = 1.0, delay = 0.3 },
-        { sound = "block.note_block.bit", vol = 3.0, pitch = 1.8, delay = 0.3 },
-        { sound = "block.note_block.bit", vol = 3.0, pitch = 1.0, delay = 0 },
-    }
+    name = "SIREN ALARM!",
+    custom = "siren",
+    cycles = 4, -- ~5 seconds of loud siren
 }
 
 local isColor = term.isColor()
@@ -56,7 +48,9 @@ local function setColors(fg, bg)
 end
 
 local function sendSound(item)
-    if item.seq then
+    if item.custom then
+        rednet.broadcast({ custom = item.custom, cycles = item.cycles }, PROTOCOL)
+    elseif item.seq then
         rednet.broadcast({ seq = item.seq }, PROTOCOL)
     else
         rednet.broadcast({ sound = item.sound, vol = 1.8, pitch = 1.0 }, PROTOCOL)
